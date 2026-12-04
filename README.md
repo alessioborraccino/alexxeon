@@ -26,7 +26,8 @@ views/                    Page composition and page-specific styles
   layout/                 Shared site header and footer
 ui/
   index.ts                Public component exports
-  components/             ButtonLink, Card, Toast and ImageWithPlaceholder
+  components/             Button, ButtonLink, Card, ImageWithPlaceholder,
+                          Page, SelectField and Toast
   styles/                 Colors, typography, themes and shared component styles
 modules/
   content/                Published posts and rich-text rendering
@@ -34,13 +35,43 @@ modules/
     server.ts             Server-side getPosts and getPostBySlug
     build.ts              Build-only fetchPublishedPosts
     internal/             Sanity adapter, validation, types and snapshot repository
-  i18n/                   Locales, messages and private translation files
-  preferences/            Preference provider, storage and locale selection
+  i18n/                   Supported locales, messages and localized route helpers
+  preferences/            Theme and locale preference state, storage and controls
   site/                   Site identity, social links and metadata helpers
-  youtube/                Video player and URL parsing
+  youtube/                YouTube URL parsing and video presentation
 scripts/                  Build and export orchestration
 sanity/                   Independently configured content editing Studio
 ```
+
+`app/` owns URL structure and Next.js concerns. `views/` owns page composition:
+`home`, `bio`, `song`, `preferences`, `language-redirect`, and `not-found` are
+page areas; `layout` contains shared site chrome. `ui/` owns reusable visual
+primitives and design tokens. `modules/` owns application domains and reusable
+logic: `content` handles published music data, `i18n` locale definitions and
+route helpers, `preferences` saved user choices, `site` identity and metadata,
+and `youtube` video URL parsing and presentation. `scripts/` coordinates build
+tasks, while `sanity/` is a separately configured content editor.
+
+Use the owning domain for new code. Keep route-specific rendering in its view,
+shared visual elements in `ui/`, and reusable behavior or data rules in the
+relevant module. A module's `index.ts` is its browser-safe public API; add
+`server.ts` or `build.ts` only when the runtime boundary requires it. Keep
+implementation details under `internal/` and use relative imports within an
+owner. Avoid moving code across these boundaries just to make directory names
+look alike.
+
+## Naming conventions
+
+- Use PascalCase for React component files and component names (`SongPage.tsx`,
+  `SelectField.tsx`).
+- Use kebab-case for multiword folders and non-component implementation files
+  (`language-redirect/`, `static-json-posts-repository.ts`).
+- Use `index.ts` for an explicit folder API, `styles.css` for styles owned by a
+  view, and descriptive CSS filenames for shared style layers.
+- Keep Next.js route filenames such as `page.tsx`, `layout.tsx`, and
+  `global-not-found.tsx` as framework conventions.
+- Keep view barrels consistent: page views expose their page component as the
+  default export; shared UI and module APIs use explicit named exports.
 
 `views/` is deliberately named differently from `pages/`: Next.js reserves a root
 `pages/` directory for its other router. Route files validate route parameters,
