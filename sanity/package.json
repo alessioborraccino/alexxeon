@@ -14,11 +14,11 @@
     "node": ">=22.12 <27"
   },
   "dependencies": {
-    "@sanity/document-internationalization": "^6.2.45",
-    "@sanity/vision": "6.20.0",
+    "@sanity/document-internationalization": "^6.3.0",
+    "@sanity/vision": "6.24.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "sanity": "6.20.0",
+    "sanity": "6.24.0",
     "styled-components": "6.7.0"
   },
   "overrides": {
@@ -31,7 +31,10 @@
     },
     "typeid-js": {
       "uuid": "^11.1.1"
-    }
+    },
+    "tar": "^8.0.2",
+    "ws": "^8.23.0",
+    "dompurify": "^3.5.0"
   },
   "devDependencies": {
     "typescript": "7.0.2"
